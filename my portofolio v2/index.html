@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="id" class="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio — Kiandra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Smooth page transition */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Simple particle-like background (CSS only, subtle) */
+        .soft-bg {
+            background: radial-gradient(ellipse at 10% 10%, rgba(59, 130, 246, 0.06) 0%, transparent 20%), radial-gradient(ellipse at 90% 90%, rgba(99, 102, 241, 0.04) 0%, transparent 15%), linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+        }
+
+        /* Light theme (Putih-Kuning) */
+        :root.light {
+            --bg: #ffffff;
+            --bg-2: #f8fafc;
+            --accent: #f59e0b;
+            /* amber */
+            --muted: #334155;
+            --primary-blue: #0ea5e9;
+            /* for school name */
+            color-scheme: light;
+        }
+
+        /* Dark theme (Hitam-Biru) */
+        :root.dark {
+            --bg: #0b1220;
+            --bg-2: #071027;
+            --accent: #0ea5e9;
+            /* cyan/blue */
+            --muted: #cbd5e1;
+            --primary-blue: #60a5fa;
+            color-scheme: dark;
+        }
+
+        /* animasi */
+        .fade-up {
+            transform: translateY(8px);
+            opacity: 0;
+            transition: all 600ms cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .fade-up.in {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .pop {
+            transform: scale(.98);
+            opacity: 0;
+            transition: all 500ms ease;
+        }
+
+        .pop.in {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Carousel image sizing */
+        .proj-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: .5rem;
+        }
+
+        /* navbar blur */
+        .nav-blur {
+            backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen soft-bg" style="background-color:var(--bg); color:var(--muted);" data-theme="light">
+    <!-- NAVBAR -->
+    <header class="fixed w-full z-40 top-0">
+        <nav id="navbar"
+            class="nav-blur bg-opacity-60 bg-white/40 dark:bg-black/40 dark:bg-opacity-40 border-b border-gray-100 dark:border-gray-800 shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-4">
+                        <a href="#home" class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg flex items-center justify-center"
+                                style="background:linear-gradient(135deg,var(--accent),rgba(0,0,0,0.08));">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 12h18" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <span class="font-semibold text-sm" data-i18n-key="brand">Kiandra</span>
+                        </a>
+                    </div>
+
+                    <div class="hidden md:flex items-center gap-6">
+                        <a href="#home" class="text-sm hover:underline" data-i18n-key="nav.home">Home</a>
+                        <a href="#about" class="text-sm hover:underline" data-i18n-key="nav.about">About</a>
+                        <a href="#projects" class="text-sm hover:underline" data-i18n-key="nav.projects">Projects</a>
+                        <a href="#skills" class="text-sm hover:underline" data-i18n-key="nav.skills">Skills</a>
+                        <a href="#contact" class="text-sm hover:underline" data-i18n-key="nav.contact">Contact</a>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <!-- Bahasa -->
+                        <button id="langToggle" aria-label="Toggle Language"
+                            class="px-2 py-1 rounded text-xs ring-1 ring-gray-200 dark:ring-gray-700"
+                            title="ID/EN">ID</button>
+                        <!-- theme -->
+                        <button id="themeToggle" aria-label="Toggle Theme"
+                            class="px-2 py-1 rounded text-sm ring-1 ring-gray-200 dark:ring-gray-700"
+                            title="Theme">🌑</button>
+
+                        <!-- mobile menu -->
+                        <button id="menuBtn" class="md:hidden px-2 py-1 rounded" aria-label="Open menu">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- mobile menu panel -->
+            <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 dark:border-gray-800">
+                <div class="px-4 py-3 flex flex-col gap-2">
+                    <a href="#home" class="py-2">Home</a>
+                    <a href="#about" class="py-2">About</a>
+                    <a href="#projects" class="py-2">Projects</a>
+                    <a href="#skills" class="py-2">Skills</a>
+                    <a href="#contact" class="py-2">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- HOME -->
+        <section id="home" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center min-h-[70vh] py-12">
+            <div class="space-y-4">
+                <p class="text-sm opacity-80 fade-up" data-i18n-key="home.greeting">Hai semuanya ini saya</p>
+                <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight pop" style="color:var(--muted);"
+                    data-i18n-key="home.name">Kiandra</h1>
+                <p class="text-lg sm:text-xl fade-up" data-i18n-key="home.school">Seorang pelajar <span
+                        style="color:var(--primary-blue); font-weight:600">SMK Telkom Purwokerto</span></p>
+                <p class="text-md opacity-90 fade-up" data-i18n-key="home.desc">Saya adalah pelajar yang ingin menjadi
+                    seorang Full Stack Developer</p>
+
+                <div class="flex gap-3 mt-4 fade-up">
+                    <a href="#projects"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg shadow hover:shadow-md ring-1"
+                        style="background:linear-gradient(90deg,var(--accent),rgba(0,0,0,0.04));">Lihat Proyek</a>
+                    <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg ring-1">Kontak</a>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center">
+                <div class="w-full max-w-sm relative pop" style="filter:drop-shadow(0 10px 25px rgba(2,6,23,0.08));">
+                    <!-- image -->
+                    <img src="/img/Logo/mee2.jpg" alt="Foto kiandra"
+                        class="w-full h-full rounded-xl object-cover">
+                    <!-- simple floating accent -->
+                    <div class="absolute -right-4 -bottom-4 p-3 rounded-full"
+                        style="background:linear-gradient(45deg,var(--accent),transparent); transform:rotate(15deg); width:72px; height:72px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-12">
+            <div class="grid md:grid-cols-3 gap-6 items-start">
+                <div class="md:col-span-2">
+                    <div class="p-6 rounded-2xl shadow-lg"
+                        style="background:linear-gradient;">
+                        <h2 class="text-2xl font-semibold mb-3" data-i18n-key="about.title">About</h2>
+                        <p class="mb-3" data-i18n-key="about.intro">Nama saya adalah <strong>Kiandra Gagah Satria
+                                Utama</strong> dari sekolah <strong>SMK Telkom Purwokerto</strong> (Sekolah saya saat ini).</p>
+                        <p class="mb-2" data-i18n-key="about.major">Saya dari jurusan <strong>Rekayasa Perangkat Lunak
+                                (RPL)</strong> dan bercita-cita menjadi Full Stack Developer.</p>
+                        <p data-i18n-key="about.tech">Bahasa pemrograman yang saya gunakan: <span
+                                class="font-medium">HTML, Tailwindcss, dan JavaScript</span>.</p>
+
+                        <div class="mt-6 grid grid-cols-2 gap-4">
+                            <!-- icons SVG  HTML, CSS, JS-->
+                            <div class="flex items-center gap-3 p-3 rounded-lg ring-1"><img
+                                    src="/img/Logo/HTML.svg.png"
+                                    alt="HTML" class="w-8 h-8"> <span class="text-sm">HTML</span></div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg ring-1"><img
+                                    src="/img/Logo/Tailwind_CSS.svg.png"
+                                    alt="Tailwind" class="w-8 h-8"> <span class="text-sm">Tailwind</span></div>
+                            <div class="flex items-center gap-3 p-3 rounded-lg ring-1"><img
+                                    src="/img/Logo/JavaScript-logo.png"
+                                    alt="JS" class="w-8 h-8"> <span class="text-sm">JavaScript</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="p-4 rounded-2xl shadow-md flex flex-col items-center gap-4">
+                    <img src="/img/Logo/Telkom.png" alt="Logo SMK Telkom Purwokerto"
+                        class="w-28 h-28 object-cover rounded-lg">
+                    <p class="text-sm text-center">SMK Telkom Purwokerto</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="py-12">
+            <h2 class="text-2xl font-semibold mb-6" data-i18n-key="projects.title">Projects</h2>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6">
+                <!-- Project 1: XPPLG1 (featured) -->
+                <article class="p-4 rounded-2xl shadow hover:shadow-lg transition pop">
+                    <h3 class="font-semibold text-lg">XPPLG1</h3>
+                    <p class="text-sm opacity-80 mb-3">Website Kelas XPPLG1. Menampilkan portofolio tentang
+                        kelas XPPLG1. Menggunakan: HTML, tailwindcss, JS.</p>
+
+                    <div class="relative">
+                        <div class="carousel" data-slides>
+                            <img class="proj-img" src="/img/asset/XPPLG 1/Screenshot 2025-10-23 190733.png" alt="screenshot 1">
+                            <img class="proj-img hidden" src="/img/asset/XPPLG 1/Screenshot 2025-10-23 190901.png"
+                                alt="screenshot 2">
+                            <img class="proj-img hidden" src="/img/asset/XPPLG 1/Screenshot 2025-10-23 190748.png"
+                                alt="screenshot 3">
+                            <button
+                                class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full prev"
+                                title="Prev">‹</button>
+                            <button
+                                class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full next"
+                                title="Next">›</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex gap-3">
+                        <a class="px-3 py-2 rounded ring-1" href="https://xpplg1.netlify.app/" target="_blank" data-i18n-key="proj.website">Kunjungi
+                            Website
+                        </a>
+                        <a class="px-3 py-2 rounded ring-1" href="https://github.com/KiandrAHD/XPPLG-1-VERSI-1-" target="_blank" data-i18n-key="proj.visit">Kunjungi
+                            GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: Tic Tac Toe -->
+                <article class="p-4 rounded-2xl shadow hover:shadow-lg transition pop">
+                    <h3 class="font-semibold text-lg">Tic Tac Toe</h3>
+                    <p class="text-sm opacity-80 mb-3">Permainan Tic Tac Toe sederhana. Dibuat dengan: HTML, CSS, JS.</p>
+                    <div class="relative">
+                        <div class="carousel" data-slides>
+                            <img class="proj-img" src="/img/asset/TicTacToe/Screenshot 2025-10-23 190424.png"
+                                alt="screenshot 1">
+                            <img class="proj-img hidden" src="/img/asset/TicTacToe/Screenshot 2025-10-23 190424.png"
+                                alt="screenshot 2">
+                            <img class="proj-img hidden" src="/img/asset/TicTacToe/Screenshot 2025-10-23 190443.png"
+                                alt="screenshot 3">
+                            <button
+                                class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full prev">‹</button>
+                            <button
+                                class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full next">›</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex gap-3">
+                        <a class="px-3 py-2 rounded ring-1" href="https://github.com/KiandrAHD/Tic-Tac-Toe-" target="_blank" data-i18n-key="proj.visit">Kunjungi
+                            Github
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3: Website 3 Multifitur -->
+                <article class="p-4 rounded-2xl shadow hover:shadow-lg transition pop">
+                    <h3 class="font-semibold text-lg">Website 3 Multifitur</h3>
+                    <p class="text-sm opacity-80 mb-3">Website dengan beberapa fitur: Yaitu Kalkulator, Ceasar Cipher, Tic-Tac-Toe- . Dibuat dengan: HTML, Tailwindcss, JS.</p>
+
+                    <div class="relative">
+                        <div class="carousel" data-slides>
+                            <img class="proj-img" src="/img/asset/Website 3 fitur/Screenshot 2025-10-23 190523.png" alt="screenshot 1">
+                            <img class="proj-img hidden" src="/img/asset/Website 3 fitur/Screenshot 2025-10-23 190615.png"
+                                alt="screenshot 2">
+                            <img class="proj-img hidden" src="/img/asset/Website 3 fitur/Screenshot 2025-10-23 190626.png"
+                                alt="screenshot 3">
+                            <img class="proj-img hidden" src="/img/asset/Website 3 fitur/Screenshot 2025-10-23 190642.png"
+                                alt="screenshot 4">
+                            <button
+                                class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full prev">‹</button>
+                            <button
+                                class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full next">›</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex gap-3">
+                        <a class="px-3 py-2 rounded ring-1" href="https://github.com/KiandrAHD/-Website-Interaktif-dengan-Fitur-Interactive-Website-with-Features" target="_blank" data-i18n-key="proj.visit">Kunjungi
+                            GitHub
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4: Website Balapan -->
+                <article class="p-4 rounded-2xl shadow hover:shadow-lg transition pop">
+                    <h3 class="font-semibold text-lg">Web Game Balapan</h3>
+                    <p class="text-sm opacity-80 mb-3">Website dengan game balapan. Dibuat dengan: HTML, CSS, JS.</p>
+
+                    <div class="relative">
+                        <div class="carousel" data-slides>
+                            <img class="proj-img" src="/img/asset/balapan/Screenshot 2025-10-23 185846.png" alt="screenshot 1">
+                            <img class="proj-img hidden" src="/img/asset/balapan/Screenshot 2025-10-23 185937.png"
+                                alt="screenshot 2">
+                            <img class="proj-img hidden" src="/img/asset/balapan/Screenshot 2025-10-23 185953.png"
+                                alt="screenshot 3">
+                            <img class="proj-img hidden" src="/img/asset/balapan/Screenshot 2025-10-23 190015.png"
+                                alt="screenshot 4">
+                            <button
+                                class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full prev">‹</button>
+                            <button
+                                class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/70 dark:bg-black/60 p-2 rounded-full next">›</button>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex gap-3">
+                        <a class="px-3 py-2 rounded ring-1" href="https://github.com/KiandrAHD/Racing-Game-" target="_blank" data-i18n-key="proj.visit">Kunjungi
+                            GitHub
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="py-12">
+            <h2 class="text-2xl font-semibold mb-6" data-i18n-key="skills.title">Skills</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-4 rounded-2xl shadow pop">
+                    <h3 class="font-semibold mb-3">Frontend</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+html&sca_esv=f6d19e7077c59f8e&sxsrf=AE3TifMGp1jFsGzCOdycMLPY_h1t20BcGA%3A1761270636069&ei=bNv6aKyFBK-_seMP4uDegQI&ved=0ahUKEwis6_a03LuQAxWvX2wGHWKwNyAQ4dUDCBA&uact=5&oq=apa+itu+bahasa+pemrograman+html&gs_lp=Egxnd3Mtd2l6LXNlcnAiH2FwYSBpdHUgYmFoYXNhIHBlbXJvZ3JhbWFuIGh0bWwyChAjGIAEGCcYigUyBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB5I3xpQywVY9hdwAXgBkAEAmAHMAqAB_giqAQcyLjMuMS4xuAEDyAEA-AEBmAIIoAKzCcICChAAGLADGNYEGEfCAgQQIxgnwgIIEAAYFhgKGB7CAggQABiABBiiBMICBRAAGO8FwgIFEAAYgASYAwCIBgGQBgiSBwczLjMuMS4xoAe9QLIHBzIuMy4xLjG4B6oJwgcDMi04yAcn&sclient=gws-wiz-serp" 
+                            class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            <img src="/img/Logo/HTML.svg.png"
+                                class="w-6 h-6"> HTML</a>
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+css&sca_esv=f6d19e7077c59f8e&sxsrf=AE3TifOiHpG60IZuY9VcpIQZHrMXaRfxdQ%3A1761277789312&ei=Xff6aNCQDu2a4-EPjqS0gQI&ved=0ahUKEwiQs-mH97uQAxVtzTgGHQ4SLSAQ4dUDCBA&uact=5&oq=apa+itu+bahasa+pemrograman+css&gs_lp=Egxnd3Mtd2l6LXNlcnAiHmFwYSBpdHUgYmFoYXNhIHBlbXJvZ3JhbWFuIGNzczIEECMYJzIGEAAYFhgeMggQABiABBiiBDIFEAAY7wUyCBAAGIAEGKIESOsPUN4EWOULcAF4AZABAJgBtQGgAdIFqgEDMS40uAEDyAEA-AEBmAIGoALxBcICChAAGLADGNYEGEfCAgUQABiABMICCBAAGBYYChgewgIKECMYgAQYJxiKBZgDAIgGAZAGCJIHAzEuNaAH5SayBwMwLjW4B-4FwgcFMC4yLjTIBxQ&sclient=gws-wiz-serp" 
+                            class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            <img src="/img/Logo/CSS.svg.png"
+                                class="w-6 h-6"> CSS</a>
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+tailwind+css&sca_esv=f6d19e7077c59f8e&sxsrf=AE3TifPhPlju-XnoaNgikYap7Z-6HIEKfw%3A1761277792986&ei=YPf6aPn2O86K4-EP2ePlwQE&oq=apa+itu+bahasa+pemrograman+tai&gs_lp=Egxnd3Mtd2l6LXNlcnAiHmFwYSBpdHUgYmFoYXNhIHBlbXJvZ3JhbWFuIHRhaSoCCAEyBRAhGKABMgUQIRigATIFECEYoAEyBRAhGKABSPsuUKsFWJ4ScAF4AZABAJgBmgGgAfwEqgEDMi40uAEByAEA-AEBmAIHoAKgBcICChAAGLADGNYEGEfCAgQQIxgnwgIGEAAYFhgewgIIEAAYFhgKGB7CAggQABiABBiiBMICBRAAGO8FwgIKECMYgAQYJxiKBcICBRAAGIAEmAMAiAYBkAYIkgcDMy40oAeSLLIHAzIuNLgHnAXCBwUwLjIuNcgHGA&sclient=gws-wiz-serp" 
+                            class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            <img src="/img/Logo/Tailwind_CSS.svg.png"
+                                class="w-6 h-6"> Tailwind</a>
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+javascript&sca_esv=f6d19e7077c59f8e&sxsrf=AE3TifPe85LSc5FtHLLfqJPtTvFS1hE2YQ%3A1761277830452&ei=hvf6aI-iG5eV4-EPt8_nwQU&oq=apa+itu+bahasa+pemrograman+java&gs_lp=Egxnd3Mtd2l6LXNlcnAiH2FwYSBpdHUgYmFoYXNhIHBlbXJvZ3JhbWFuIGphdmEqAggBMgoQIxiABBgnGIoFMgUQABiABDIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB5IuyhQvwVYkh5wAXgBkAEAmAF2oAGPDKoBBDEyLjS4AQHIAQD4AQGYAg-gAocLwgIKEAAYsAMY1gQYR8ICBBAjGCfCAggQABiABBiiBMICBRAAGO8FmAMAiAYBkAYIkgcDOS42oAfjarIHAzguNrgHgwvCBwYwLjMuMTLIBzU&sclient=gws-wiz-serp" 
+                            class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            <img src="/img/Logo/JavaScript-logo.png"
+                                class="w-6 h-6"> JavaScript</a>   
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl shadow pop">
+                    <h3 class="font-semibold mb-3">Sedang dipelajari</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+php&oq=apa+itu+bahasa+pemprogrsa&gs_lcrp=EgZjaHJvbWUqCQgFEAAYDRiABDIGCAAQRRg5MgkIARAAGA0YgAQyCQgCEAAYDRiABDIJCAMQABgNGIAEMgkIBBAAGA0YgAQyCQgFEAAYDRiABDIJCAYQABgNGIAEMgkIBxAAGA0YgAQyCQgIEAAYDRiABDIJCAkQABgNGIAE0gEJMTI0NDRqMGo3qAIAsAIA&sourceid=chrome&ie=UTF-8" 
+                            class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            PHP</a>
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+c%23&sca_esv=d029728c4f6818f7&sxsrf=AE3TifNYWVf-zpEcdNGdvME8DyeIFy1XrQ%3A1761264499174&ei=c8P6aNe6CpCw4-EPxKDjoAw&ved=0ahUKEwiXwNDGxbuQAxUQ2DgGHUTQGMQQ4dUDCBA&uact=5&oq=apa+itu+bahasa+pemrograman+c%23&gs_lp=Egxnd3Mtd2l6LXNlcnAiHWFwYSBpdHUgYmFoYXNhIHBlbXJvZ3JhbWFuIGMjMgUQABiABDIIEAAYgAQYogQyCBAAGIAEGKIESLEXUK4CWPkScAF4AZABAJgBb6AB0gOqAQM0LjG4AQPIAQD4AQGYAgagAvMDwgIKEAAYsAMY1gQYR8ICDRAAGIAEGLADGEMYigXCAgoQIxiABBgnGIoFwgIHEAAYgAQYCsICBhAAGBYYHpgDAIgGAZAGCpIHAzUuMaAHoiOyBwM0LjG4B-4DwgcFMC4xLjXIBxg&sclient=gws-wiz-serp" 
+                            class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            C#</a>
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+kotin&sca_esv=f6d19e7077c59f8e&sxsrf=AE3TifPYCbdtawlE6jlsXvzwX55IEwnODQ%3A1761269570810&ei=Qtf6aLKcMdKc4-EP_OGL8Qo&ved=0ahUKEwiyxfy42LuQAxVSzjgGHfzwIq4Q4dUDCBA&uact=5&oq=apa+itu+bahasa+pemrograman+kotin&gs_lp=Egxnd3Mtd2l6LXNlcnAiIGFwYSBpdHUgYmFoYXNhIHBlbXJvZ3JhbWFuIGtvdGluMgcQIxiwAhgnMggQABiABBiiBDIIEAAYgAQYogQyCBAAGIAEGKIESP0mULYCWIQkcAJ4AZABAJgB3gGgAcAKqgEFMi43LjG4AQPIAQD4AQGYAgugAqQJwgIKEAAYsAMY1gQYR8ICChAjGIAEGCcYigXCAgUQABiABMICBhAAGBYYHsICChAAGIAEGEMYigXCAggQABgWGAoYHsICCBAAGKIEGIkFwgIFECEYoAHCAgUQABjvBZgDAIgGAZAGCJIHAzMuOKAHhVGyBwMxLji4B5MJwgcFMC4yLjnIBzA&sclient=gws-wiz-serp" 
+                        class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            Kotlin</a>
+                        <a href="https://www.google.com/search?q=apa+itu+bahasa+pemrograman+java&sca_esv=f6d19e7077c59f8e&sxsrf=AE3TifMFNiDcpWQ9c4Hdm0ncm6rMkQb3tw%3A1761269626020&ei=etf6aJSHAcKX4-EP6qjPkQg&ved=0ahUKEwiUrKbT2LuQAxXCyzgGHWrUM4IQ4dUDCBA&uact=5&oq=apa+itu+bahasa+pemrograman+java&gs_lp=Egxnd3Mtd2l6LXNlcnAiH2FwYSBpdHUgYmFoYXNhIHBlbXJvZ3JhbWFuIGphdmEyChAjGIAEGCcYigUyBRAAGIAEMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHjIGEAAYFhgeMgYQABgWGB4yBhAAGBYYHkihElCLAViQDnABeAGQAQCYAYwBoAH9B6oBAzMuNrgBA8gBAPgBAZgCCqACswjCAgoQABiwAxjWBBhHwgIHECMYsAIYJ8ICCBAAGIAEGKIEwgIIEAAYogQYiQXCAgUQABjvBcICCBAAGBYYChgemAMA4gMFEgExIECIBgGQBgiSBwMxLjmgB6ZPsgcDMC45uAetCMIHBDItMTDIByg&sclient=gws-wiz-serp" 
+                        class="p-3 rounded-lg ring-1 flex items-center gap-3 hover:scale-105 transition-transform">
+                            Java</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="py-12">
+            <h2 class="text-2xl font-semibold mb-6" data-i18n-key="contact.title">Contact</h2>
+            <h3 class="text-md opacity-90 mb-6" data-i18n-key="contact.desc">Pada bagian Contact tidak bisa digunakan, Untuk menghubungi saya
+                gunakan Email ataupun Instagram</h3>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl shadow pop">
+                    <p class="mb-2">Email: <a href="mailto:kiandragagahsatriautama@gmail.com"
+                            class="underline">kiandragagahsatriautama.com</a></p>
+                    <p class="mb-2">GitHub: <a href="https://github.com/KiandrAHD" class="underline">github.com/kiandrAHD</a></p>
+                    <p class="mb-2">Instagram: <a href="https://www.instagram.com/kian_drahd?igsh=dWw0ZXlsOW9oc3Zh" class="underline">@kian_drahd</a></p>
+                    <div class="mt-6">
+                        <form id="contactForm" class="space-y-3">
+                            <input required name="name" type="text" placeholder="Nama"
+                                class="w-full p-3 rounded-lg ring-1" />
+                            <input required name="email" type="email" placeholder="Email"
+                                class="w-full p-3 rounded-lg ring-1" />
+                            <textarea required name="message" placeholder="Pesan"
+                                class="w-full p-3 rounded-lg ring-1 h-28"></textarea>
+                            <div class="flex gap-3">
+                                <button type="submit"
+                                    class="px-4 py-2 rounded bg-gradient-to-r from-yellow-400 to-yellow-500 text-white">Kirim</button>
+                                <button type="reset" class="px-4 py-2 rounded ring-1">Reset</button>
+                            </div>
+                            <p id="formMsg" class="text-sm"></p>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl shadow pop">
+                    <h3 class="font-semibold mb-3">Location</h3>
+                    <p class="text-sm opacity-80">Purwokerto, Indonesia</p>
+
+                    <div class="mt-6 p-4 rounded-lg ring-1">
+                        <p class="text-xs">© 2025 Kiandra Gagah Satria Utama. All rights reserved.<br>Pelajar SMK Telkom
+                            Purwokerto | Calon Full Stack Developer<br>Membangun masa depan dengan kode dan kreativitas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<script src="script.js"></script>
+</body>
+</html>
